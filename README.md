@@ -54,8 +54,3 @@ Then open http://localhost:8501, paste a message and click **Predict**.
 ## Tech stack
 
 Python, scikit-learn, NLTK, pandas, Streamlit
-
-## Acknowledgements
-
-Dataset: [SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection) (UCI Machine Learning Repository).
-The modelling approach is based on [KunjMaheshwari/Email-Spam-Detector](https://github.com/KunjMaheshwari/Email-Spam-Detector).
