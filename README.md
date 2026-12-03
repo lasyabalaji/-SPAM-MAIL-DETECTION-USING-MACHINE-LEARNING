@@ -1,21 +1,61 @@
-# Spam-email-Detection
-College project to detect spam mails
+# Spam Mail Detection Using Machine Learning
 
+A college minor project that classifies an email or SMS message as **Spam** or **Not Spam**,
+using TF-IDF features and a Multinomial Naive Bayes classifier, with a Streamlit web interface.
 
-Modules used are:-
+## Project structure
 
+```
+├── app.py                 # Streamlit web app
+├── src/
+│   ├── preprocess.py      # text cleaning (lowercase, tokenize, stopwords, stemming)
+│   └── train.py           # trains the model and saves it to models/
+├── data/
+│   └── spam.csv           # SMS Spam Collection dataset (5,572 messages)
+├── models/
+│   ├── model.pkl          # trained Multinomial Naive Bayes model
+│   └── vectorizer.pkl     # fitted TF-IDF vectorizer
+├── notebooks/
+│   └── sms-spam-detection.ipynb   # exploratory analysis and model comparison
+├── requirements.txt
+└── Procfile, setup.sh, nltk.txt   # deployment config
+```
 
-Streamlit -------  (Streamlit is an open-source Python library that makes it easy to create and share beautiful, custom web apps for machine learning and data science)
+## How it works
 
+1. **Preprocessing**: convert to lowercase, tokenize, keep only alphanumeric words, remove stopwords and punctuation, then apply Porter stemming.
+2. **Vectorization**: TF-IDF with the top 3,000 words.
+3. **Model**: Multinomial Naive Bayes. Several algorithms were compared in the notebook
+   (SVC, KNN, Decision Tree, Logistic Regression, Random Forest, AdaBoost, XGBoost and others).
+   Naive Bayes gave the best **precision**, which matters most here because flagging a real mail as spam is costly.
 
+## Setup
 
-Pickle -----  (Pickle in Python is primarily used in serializing and deserializing a Python object structure. In other words, it's the process of converting a Python object into a byte stream to store it in a file/database, maintain program state across sessions, or transport data over the network.)
+```bash
+pip install -r requirements.txt
+```
 
+## Usage
 
-String ------(string module contains a single utility function - capwords(s, sep=None). This function split the specified string into words using str. split(). Then it capitalizes each word using str)
+Train the model (optional, since trained models are already in `models/`):
 
+```bash
+python -m src.train
+```
 
-nltk-----( Natural Language Toolkit, is a Python package that you can use for NLP. A lot of the data that you could be analyzing is unstructured data and contains human-readable text. Before you can analyze that data programmatically, you first need to preprocess it.)
+Run the web app:
 
+```bash
+streamlit run app.py
+```
 
-To Run the program use this :- streamlit run app.py in the terminal.
+Then open http://localhost:8501, paste a message and click **Predict**.
+
+## Tech stack
+
+Python, scikit-learn, NLTK, pandas, Streamlit
+
+## Acknowledgements
+
+Dataset: [SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection) (UCI Machine Learning Repository).
+The modelling approach is based on [KunjMaheshwari/Email-Spam-Detector](https://github.com/KunjMaheshwari/Email-Spam-Detector).
