@@ -17,8 +17,7 @@ using TF-IDF features and a Multinomial Naive Bayes classifier, with a Streamlit
 │   └── vectorizer.pkl     # fitted TF-IDF vectorizer
 ├── notebooks/
 │   └── sms-spam-detection.ipynb   # exploratory analysis and model comparison
-├── requirements.txt
-└── Procfile, setup.sh, nltk.txt   # deployment config
+└── requirements.txt
 ```
 
 ## How it works
